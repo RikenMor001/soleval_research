@@ -1,0 +1,52 @@
+[
+    {
+        "name": "pack_1_1",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs two `bytes1` values into a single `bytes2` value.\n\nFunction signature:\nfunction pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(248, not(0)))\n            right := and(right, shl(248, not(0)))\n            result := or(left, shr(8, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_2_2",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs two `bytes2` values into a single `bytes4` value.\n\nFunction signature:\nfunction pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(240, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_2_4",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes4` value into a single `bytes6` value.\n\nFunction signature:\nfunction pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(224, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_2_6",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes6` into a single `bytes8` value.\n\nFunction signature:\nfunction pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(208, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_2_8",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes8` into a single `bytes10` value.\n\nFunction signature:\nfunction pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(192, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_2_10",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes10` into a single `bytes12` value.\n\nFunction signature:\nfunction pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(176, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_2_20",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes20` into a single `bytes22` value.\n\nFunction signature:\nfunction pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(96, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_2_22",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes22` into a single `bytes24` value.\n\nFunction signature:\nfunction pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(80, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_4_2",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes4` and a `bytes2` into a single `bytes6` value.\n\nFunction signature:\nfunction pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(224, not(0)))\n            right := and(right, shl(240, not(0)))\n            result := or(left, shr(32, right))\n        }\n    }"
+    },
+    {
+        "name": "pack_4_4",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs two `bytes4` values into a single `bytes8` value.\n\nFunction signature:\nfunction pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(224, not(0)))\n            right := and(right, shl(224, not(0)))\n            result := or(left, shr(32, right))\n        }\n    }"
+    }
+]

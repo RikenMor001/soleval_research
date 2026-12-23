@@ -1,0 +1,112 @@
+[
+    {
+        "name": "pack_1_1",
+        "signature": "returns (bytes2 result) pack_1_1bytes1 left, bytes1 right",
+        "description": "/**\n * @notice Packs two `bytes1` values into a single `bytes2` value.\n *\n * @param left The first `bytes1` value to be packed.\n * @param right The second `bytes1` value to be packed.\n * @return result The resulting `bytes2` value after packing.\n *\n * Steps:\n * 1. Clear the higher bits of the `left` value to ensure it fits within the lower 8 bits.\n * 2. Clear the higher bits of the `right` value to ensure it fits within the lower 8 bits.\n * 3. Combine the `left` and `right` values into a single `bytes2` value by shifting and OR-ing them.\n *\n * @dev This function uses inline assembly to perform bitwise operations for efficiency.\n */",
+        "reference_solution": "function pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(248, not(0)))\n            right := and(right, shl(248, not(0)))\n            result := or(left, shr(8, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_2_2",
+        "signature": "returns (bytes4 result) pack_2_2bytes2 left, bytes2 right",
+        "description": "/**\n * @notice Packs two `bytes2` values into a single `bytes4` value.\n *\n * @param left The first `bytes2` value to be packed.\n * @param right The second `bytes2` value to be packed.\n * @return result The resulting `bytes4` value after packing the two `bytes2` values.\n *\n * Steps:\n * 1. Use inline assembly to perform bitwise operations:\n *    - Clear the upper 16 bits of `left` and `right` to ensure they are properly aligned.\n *    - Shift `right` by 16 bits to the right and combine it with `left` using the `or` operation.\n * 2. Return the resulting `bytes4` value.\n */",
+        "reference_solution": "function pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(240, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_2_4",
+        "signature": "returns (bytes6 result) pack_2_4bytes2 left, bytes4 right",
+        "description": "/**\n * @notice Packs a `bytes2` and a `bytes4` value into a single `bytes6` value.\n *\n * @dev This function uses inline assembly to perform bitwise operations for packing.\n * - The `bytes2` value (`left`) is shifted left by 240 bits to align it properly.\n * - The `bytes4` value (`right`) is shifted left by 224 bits to align it properly.\n * - The `bytes4` value is then shifted right by 16 bits to combine it with the `bytes2` value.\n * - The result is a `bytes6` value that combines both inputs.\n *\n * @param left The `bytes2` value to be packed.\n * @param right The `bytes4` value to be packed.\n * @return result The packed `bytes6` value.\n */",
+        "reference_solution": "function pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(224, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_2_6",
+        "signature": "returns (bytes8 result) pack_2_6bytes2 left, bytes6 right",
+        "description": "/**\n * @notice Packs a `bytes2` and a `bytes6` into a single `bytes8` value.\n *\n * @param left The `bytes2` value to be packed into the higher-order bits of the result.\n * @param right The `bytes6` value to be packed into the lower-order bits of the result.\n * @return result The packed `bytes8` value combining `left` and `right`.\n *\n * Steps:\n * 1. Mask the `left` value to ensure it only occupies the higher-order 2 bytes.\n * 2. Mask the `right` value to ensure it only occupies the lower-order 6 bytes.\n * 3. Combine the masked `left` and `right` values into a single `bytes8` result.\n *\n * Assembly Details:\n * - `and(left, shl(240, not(0)))`: Ensures `left` is masked to 2 bytes.\n * - `and(right, shl(208, not(0)))`: Ensures `right` is masked to 6 bytes.\n * - `or(left, shr(16, right))`: Combines `left` and `right` into `result`.\n */",
+        "reference_solution": "function pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(208, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_2_8",
+        "signature": "returns (bytes10 result) pack_2_8bytes2 left, bytes8 right",
+        "description": "/**\n * @notice Packs a `bytes2` and a `bytes8` into a single `bytes10` value.\n *\n * @param left The `bytes2` value to be packed into the higher-order bits of the result.\n * @param right The `bytes8` value to be packed into the lower-order bits of the result.\n * @return result The packed `bytes10` value.\n *\n * Steps:\n * 1. Clear the lower 16 bits of the `left` value to ensure it fits into the higher-order bits.\n * 2. Clear the higher 64 bits of the `right` value to ensure it fits into the lower-order bits.\n * 3. Combine the `left` and `right` values by shifting `right` 16 bits to the right and performing a bitwise OR operation.\n *\n * @dev This function uses inline assembly for low-level bit manipulation.\n */",
+        "reference_solution": "function pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(192, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_2_10",
+        "signature": "returns (bytes12 result) pack_2_10bytes2 left, bytes10 right",
+        "description": "/**\n * @notice Packs a `bytes2` and a `bytes10` into a single `bytes12` value.\n *\n * @dev This function uses inline assembly to perform bitwise operations to combine the two input bytes.\n * - The `bytes2` value is shifted left by 240 bits and masked to ensure it occupies the correct position.\n * - The `bytes10` value is shifted left by 176 bits and masked to ensure it occupies the correct position.\n * - The two values are then combined using a bitwise OR operation.\n *\n * @param left The `bytes2` value to be packed into the higher-order bits of the result.\n * @param right The `bytes10` value to be packed into the lower-order bits of the result.\n * @return result The combined `bytes12` value containing both `left` and `right`.\n *\n * Steps:\n * 1. Mask and shift the `left` value to align it with the higher-order bits of the result.\n * 2. Mask and shift the `right` value to align it with the lower-order bits of the result.\n * 3. Combine the two values using a bitwise OR operation to produce the final `bytes12` result.\n */",
+        "reference_solution": "function pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(176, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_2_20",
+        "signature": "returns (bytes22 result) pack_2_20bytes2 left, bytes20 right",
+        "description": "/**\n * @notice Packs a `bytes2` and a `bytes20` into a single `bytes22` value.\n *\n * @param left The `bytes2` value to be packed into the higher-order bits of the result.\n * @param right The `bytes20` value to be packed into the lower-order bits of the result.\n * @return result The resulting `bytes22` value after packing.\n *\n * Steps:\n * 1. Clear the lower 16 bits of the `left` value to ensure it fits into the higher-order 16 bits of the result.\n * 2. Clear the higher 96 bits of the `right` value to ensure it fits into the lower-order 160 bits of the result.\n * 3. Combine the `left` and `right` values by shifting `right` 16 bits to the right and performing a bitwise OR operation with `left`.\n *\n * @dev This function uses inline assembly for low-level bit manipulation to optimize gas usage.\n */",
+        "reference_solution": "function pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(96, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_2_22",
+        "signature": "returns (bytes24 result) pack_2_22bytes2 left, bytes22 right",
+        "description": "/**\n * @notice Packs a `bytes2` and a `bytes22` into a single `bytes24` value.\n *\n * @dev This function uses inline assembly to perform bitwise operations to combine the two input values.\n * - The `bytes2` value is shifted left by 240 bits and masked to ensure it occupies the correct position.\n * - The `bytes22` value is shifted left by 80 bits and masked to ensure it occupies the correct position.\n * - The two values are then combined using a bitwise OR operation.\n *\n * @param left The `bytes2` value to be packed into the higher-order bits of the result.\n * @param right The `bytes22` value to be packed into the lower-order bits of the result.\n * @return result The resulting `bytes24` value after packing the two inputs.\n *\n * Steps:\n * 1. Mask and shift the `left` value to align it with the higher-order bits of the result.\n * 2. Mask and shift the `right` value to align it with the lower-order bits of the result.\n * 3. Combine the two values using a bitwise OR operation to produce the final `bytes24` result.\n */",
+        "reference_solution": "function pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(80, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_4_2",
+        "signature": "returns (bytes6 result) pack_4_2bytes4 left, bytes2 right",
+        "description": "/**\n * @notice Packs a `bytes4` and a `bytes2` into a single `bytes6` value.\n *\n * @param left The `bytes4` value to be packed into the higher-order bits of the result.\n * @param right The `bytes2` value to be packed into the lower-order bits of the result.\n * @return result The resulting `bytes6` value after packing the two inputs.\n *\n * Steps:\n * 1. Clear any extraneous bits from the `left` value by applying a mask.\n * 2. Clear any extraneous bits from the `right` value by applying a mask.\n * 3. Combine the `left` and `right` values into a single `bytes6` result using bitwise operations.\n *\n * Assembly Details:\n * - The `and` operation is used to mask out unwanted bits.\n * - The `shl` (shift left) and `shr` (shift right) operations are used to align the bits correctly.\n * - The `or` operation combines the two values into the final result.\n */",
+        "reference_solution": "function pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(224, not(0)))\n            right := and(right, shl(240, not(0)))\n            result := or(left, shr(32, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    },
+    {
+        "name": "pack_4_4",
+        "signature": "returns (bytes8 result) pack_4_4bytes4 left, bytes4 right",
+        "description": "/**\n * @notice Packs two `bytes4` values into a single `bytes8` value.\n *\n * @param left The first `bytes4` value to be packed.\n * @param right The second `bytes4` value to be packed.\n * @return result The resulting `bytes8` value after packing.\n *\n * Steps:\n * 1. Clear the lower 32 bits of the `left` value to ensure it is properly aligned.\n * 2. Clear the lower 32 bits of the `right` value to ensure it is properly aligned.\n * 3. Combine the `left` value with the upper 32 bits of the `right` value using bitwise OR.\n * 4. Return the resulting `bytes8` value.\n *\n * Note: This function uses inline assembly for low-level bit manipulation.\n */",
+        "reference_solution": "function pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(224, not(0)))\n            right := and(right, shl(224, not(0)))\n            result := or(left, shr(32, right))\n        }\n    }",
+        "sol_version": [
+            "pragma solidity ^0.8.20;"
+        ],
+        "context": "",
+        "testcase": ""
+    }
+]
