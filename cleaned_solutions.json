@@ -1,0 +1,322 @@
+[
+    {
+        "name": "pack_1_1",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs two `bytes1` values into a single `bytes2` value.\n\nFunction signature:\nfunction pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(248, not(0)))\n            right := and(right, shl(248, not(0)))\n            result := or(left, shr(8, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result) {\n    return bytes2(left) | (bytes2(right) >> 8);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result) {\n    return bytes2(left) | (bytes2(right) >> 8);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result) {\n    return bytes2(left) | (bytes2(right) >> 8);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result) {\n    return bytes2(left) | (bytes2(right) >> 8);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_1_1(bytes1 left, bytes1 right) internal pure returns (bytes2 result) {\n    return bytes2(left) | (bytes2(right) >> 8);\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_2_2",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs two `bytes2` values into a single `bytes4` value.\n\nFunction signature:\nfunction pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(240, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result) {\n    return bytes4(left) | (bytes4(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result) {\n    return bytes4(left) | (bytes4(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result) {\n    return bytes4(left) | (bytes4(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result) {\n    return bytes4(left) | (bytes4(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_2_2(bytes2 left, bytes2 right) internal pure returns (bytes4 result) {\n    return bytes4(left) | (bytes4(right) >> 16);\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_2_4",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes4` value into a single `bytes6` value.\n\nFunction signature:\nfunction pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(224, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result) {\n    return bytes6(left) | (bytes6(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result) {\n    return bytes6(uint48(bytes6(left)) << 32 | uint48(bytes4(right)));\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result) {\n    return bytes6(left) | (bytes6(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result) {\n    return bytes6(left) | (bytes6(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_2_4(bytes2 left, bytes4 right) internal pure returns (bytes6 result) {\n    return bytes6(uint48(bytes6(left)) | (uint48(bytes6(right)) >> 32));\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_2_6",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes6` into a single `bytes8` value.\n\nFunction signature:\nfunction pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(208, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result) {\n    assembly {\n        result := or(div(left, 0x1000000000000), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result) {\n    assembly {\n        result := or(shl(48, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result) {\n    assembly {\n        result := or(shl(48, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result) {\n    assembly {\n        result := or(shl(48, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_2_6(bytes2 left, bytes6 right) internal pure returns (bytes8 result) {\n    assembly {\n        result := or(shl(48, left), right)\n    }\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_2_8",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes8` into a single `bytes10` value.\n\nFunction signature:\nfunction pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(192, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result) {\n    assembly {\n        result := or(shl(64, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result) {\n    assembly {\n        result := or(shl(64, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result) {\n    assembly {\n        result := or(shl(64, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result) {\n    assembly {\n        result := or(shl(64, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_2_8(bytes2 left, bytes8 right) internal pure returns (bytes10 result) {\n    return bytes10(left) | (bytes10(right) >> 16);\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_2_10",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes10` into a single `bytes12` value.\n\nFunction signature:\nfunction pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(176, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result) {\n    return bytes12(left) | (bytes12(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result) {\n    return bytes12(left) | (bytes12(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result) {\n    return bytes12(left) | (bytes12(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result) {\n    return bytes12(left) | (bytes12(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_2_10(bytes2 left, bytes10 right) internal pure returns (bytes12 result) {\n    return bytes12(left) | (bytes12(right) >> 16);\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_2_20",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes20` into a single `bytes22` value.\n\nFunction signature:\nfunction pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(96, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result) {\n    assembly {\n        result := or(shl(160, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result) {\n    assembly {\n        result := or(shl(160, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result) {\n    return bytes22(left) | (bytes22(right) >> 16);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result) {\n    assembly {\n        result := or(shl(160, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_2_20(bytes2 left, bytes20 right) internal pure returns (bytes22 result) {\n    assembly {\n        result := or(shl(160, left), right)\n    }\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_2_22",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes2` and a `bytes22` into a single `bytes24` value.\n\nFunction signature:\nfunction pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(240, not(0)))\n            right := and(right, shl(80, not(0)))\n            result := or(left, shr(16, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result) {\n    assembly {\n        result := or(shl(160, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result) {\n    assembly {\n        result := or(shl(160, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result) {\n    assembly {\n        result := or(shl(176, left), shl(0, right))\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result) {\n    assembly {\n        result := or(shl(160, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_2_22(bytes2 left, bytes22 right) internal pure returns (bytes24 result) {\n    assembly {\n        result := or(shl(160, left), right)\n    }\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_4_2",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs a `bytes4` and a `bytes2` into a single `bytes6` value.\n\nFunction signature:\nfunction pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(224, not(0)))\n            right := and(right, shl(240, not(0)))\n            result := or(left, shr(32, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n    return bytes6(uint48(bytes6(left)) | (uint48(bytes2_to_bytes4_padded(right)) >> 32)); // Or cleaner using assembly/bitwise\n}\n```\n\nWait, let's provide a much simpler and gas-efficient way using assembly or standard type casting. Actually, in Solidity, you can't directly bitwise-shift `bytes` types, but you can cast to `uint`.\n\nHere is the cleanest idiomatic Solidity implementation:\n\n```solidity\nfunction pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n    assembly {\n        // Shift left by 16 bits (2 bytes) to make room for right, then bitwise OR\n        result := or(shl(16, left), right)\n    }\n}",
+                "format_valid": false
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n    return bytes6(uint48(bytes6(left)) | (uint48(bytes2_to_uint48(right)) >> 32)); // wait, simpler way below\n}\n```\n\n```solidity\nfunction pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n    return bytes6(bytes10(abi.encodePacked(left, right)));\n}",
+                "format_valid": false
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n    return bytes6(bytes10(left) | (bytes10(right) >> 32));\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n    return bytes6(bytes10(left) | (bytes10(right) >> 32));\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_4_2(bytes4 left, bytes2 right) internal pure returns (bytes6 result) {\n    assembly {\n        result := or(shl(16, left), right)\n    }\n}",
+                "format_valid": true
+            }
+        ]
+    },
+    {
+        "name": "pack_4_4",
+        "prompt": "\nWrite a Solidity function that satisfies the following requirements.\n\nTask: Packs two `bytes4` values into a single `bytes8` value.\n\nFunction signature:\nfunction pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result)\n\nReturn only the solidity function.\n",
+        "reference_solution": "function pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result) {\n        assembly (\"memory-safe\") {\n            left := and(left, shl(224, not(0)))\n            right := and(right, shl(224, not(0)))\n            result := or(left, shr(32, right))\n        }\n    }",
+        "candidates": [
+            {
+                "candidate_id": 1,
+                "solution": "function pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result) {\n    return bytes8(left) | (bytes8(right) >> 32);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 2,
+                "solution": "function pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result) {\n    assembly {\n        result := or(shl(32, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 3,
+                "solution": "function pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result) {\n    assembly {\n        result := or(shl(32, left), right)\n    }\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 4,
+                "solution": "function pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result) {\n    return bytes8(left) | (bytes8(right) >> 32);\n}",
+                "format_valid": true
+            },
+            {
+                "candidate_id": 5,
+                "solution": "function pack_4_4(bytes4 left, bytes4 right) internal pure returns (bytes8 result) {\n    assembly {\n        result := or(shl(32, left), right)\n    }\n}",
+                "format_valid": true
+            }
+        ]
+    }
+]
