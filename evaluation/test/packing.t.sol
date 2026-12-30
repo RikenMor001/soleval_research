@@ -15,4 +15,19 @@ contract PackingTest is Test {
         referenceContract = new Reference();
         candidateContract = new Candidate();
     }
+
+    function test_Reference() public {
+        assertEq(referenceContract.pack(0x12, 0x34), bytes2(0x1234));
+    }
+
+    function test_Candidate() public {
+        assertEq(candidateContract.pack(0x12, 0x34), bytes2(0x1234));
+    }
+
+    function testFunc_Correctness(bytes1 left, bytes1 right) public {
+        assertEq(
+            referenceContract.pack(left, right),
+            candidateContract.pack(left, right)
+        );
+    }
 }
