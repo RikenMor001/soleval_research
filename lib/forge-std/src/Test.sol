@@ -27,7 +27,14 @@ import {TestBase} from "./Base.sol";
 
 /// @notice Default base contract for Forge tests.
 /// @dev Includes assertions, cheatcodes, invariant helpers, chain helpers, utility helpers, and console modules.
-abstract contract Test is TestBase, StdAssertions, StdChains, StdCheats, StdInvariant, StdUtils {
+abstract contract Test is
+    TestBase,
+    StdAssertions,
+    StdChains,
+    StdCheats,
+    StdInvariant,
+    StdUtils
+{
     /// @notice Marker used by Forge to identify test contracts.
     /// @dev The generated `IS_TEST()` getter must return true.
     bool public IS_TEST = true;
